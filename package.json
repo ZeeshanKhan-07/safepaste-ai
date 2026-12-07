@@ -1,0 +1,62 @@
+{
+  "name": "safepaste-ai",
+  "displayName": "SafePaste AI",
+  "description": "A safety layer between copying AI-generated code and pasting it into your codebase.",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "safepaste.ping",
+        "title": "SafePaste: Ping Python Worker"
+      },
+      {
+        "command": "safepaste.chunkRepo",
+        "title": "SafePaste: Chunk Repository (Debug)"
+      },
+      {
+        "command": "safepaste.indexRepo",
+        "title": "SafePaste: Index Repository"
+      },
+      {
+        "command": "safepaste.checkDuplicates",
+        "title": "SafePaste: Check Selection for Duplicates"
+      }
+    ],
+    "configuration": {
+      "title": "SafePaste AI",
+      "properties": {
+        "safepaste.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Path to the Python executable used to run the SafePaste worker process."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "typescript": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.90.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sanskritiiiiiiiii/safepaste-ai"
+  },
+  "icon": "images/icon.png"
+}
